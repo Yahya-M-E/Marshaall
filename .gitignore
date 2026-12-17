@@ -216,3 +216,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Environment & TLS secrets (never commit private keys or credentials)
+.env
+!.env.example
+nginx/ssl/*.key
+nginx/ssl/*.crt
+nginx/ssl/*.pem
+

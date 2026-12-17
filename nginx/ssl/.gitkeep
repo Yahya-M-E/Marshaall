@@ -1,0 +1,1 @@
+# TLS certificates are generated locally via scripts/generate_ssl.sh and excluded from Git.
