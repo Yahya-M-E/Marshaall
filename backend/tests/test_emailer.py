@@ -5,6 +5,8 @@ No requiere servidor SMTP real (usa mock).
 
 import os
 import sys
+import email
+from email.header import decode_header
 import pytest
 from unittest.mock import patch, MagicMock
 
@@ -114,8 +116,13 @@ def test_send_alert_email_sev1(mock_smtp_class):
     assert result is True
     call_args = mock_server.sendmail.call_args
     msg_str = call_args[0][2]
-    assert "Sev.1" in msg_str
-    assert "Nmap" in msg_str
+    parsed = email.message_from_string(msg_str)
+    decoded_subject = "".join(
+        part.decode(enc or "utf-8") if isinstance(part, bytes) else part
+        for part, enc in decode_header(parsed["Subject"] or "")
+    )
+    assert "Sev.1" in decoded_subject
+    assert "Nmap" in decoded_subject
 
 
 @patch("emailer.smtplib.SMTP")
